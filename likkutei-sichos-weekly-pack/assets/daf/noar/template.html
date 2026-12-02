@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>__TITLE_PLAIN__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;500;800;900&family=Amatic+SC:wght@700&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:"Frank";src:url(fonts/FrankRuhlLibre-400-hebrew.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Frank";src:url(fonts/FrankRuhlLibre-700-hebrew.woff2) format("woff2");font-weight:500 700}
+@font-face{font-family:"Frank";src:url(fonts/FrankRuhlLibre-900-hebrew.woff2) format("woff2");font-weight:800 900}
+@page{size:A4;margin:0}
+:root{--ink:#16182a;--navy:#1b3a7a;--blue:#2f63b8;--sky:#e6eefb;--sky2:#c9d9f3;--gold:#e3a72f;--gold2:#f8e3b0;--red:#c8363b;--cream:#fffaf0;--paper:#fff}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#6c7894;color:var(--ink);font-family:"Frank",serif}
+#book{display:flex;flex-direction:column;align-items:center;gap:8mm;padding:8mm 0}
+@media print{body{background:#fff}#book{display:block;padding:0}}
+.page{position:relative;width:210mm;height:297mm;background:var(--paper);overflow:hidden;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+
+/* edge strip */
+.edge{position:absolute;top:0;bottom:0;width:7mm;background:linear-gradient(90deg,var(--sky2),var(--sky) 60%,#fff)}
+.edge i{position:absolute;left:1.6mm;width:3.2mm;height:9mm;border:.35mm solid #9fb6de;background:#f3f7fd;border-radius:.4mm}
+.edge i:nth-child(3n){border-color:var(--gold);background:#fdf4de}
+.even .edge{left:0}
+.odd .edge{right:0;transform:scaleX(-1)}
+
+/* header: photo strip (even pages) */
+.hd-photo{position:absolute;top:9mm;right:18mm;left:18mm;height:22mm;display:flex;align-items:flex-end;gap:3mm}
+.hd-photo .band{position:absolute;inset:auto -18mm 0 -18mm;height:9mm;background:linear-gradient(270deg,#fff 0,var(--sky) 25%,var(--sky2) 55%,var(--blue) 100%);z-index:0}
+.hd-photo .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.9mm;background:linear-gradient(270deg,transparent,var(--gold) 30%,var(--red))}
+.hd-photo .ttl{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.hd-photo .ttl b{font:900 31px/0.95 "Noto Sans Hebrew";letter-spacing:-.5px;color:var(--navy);text-shadow:1px 1px 0 #fff,2px 2px 0 var(--gold)}
+.hd-photo .ttl em{font:700 21px/1 "Amatic SC","Noto Sans Hebrew";font-style:normal;color:var(--red);margin:1mm 6mm 0 0;transform:rotate(-3deg)}
+.hd-photo .pics{position:relative;z-index:1;display:flex;gap:1.6mm;height:20mm;margin-bottom:1mm;padding:1mm;background:#fff;box-shadow:0 .4mm 1.4mm rgba(27,58,122,.45)}
+.hd-photo .pics img{height:100%;display:block}
+.hd-photo .pics .n{width:5.5mm;object-fit:cover}
+.hd-photo .pics .c{width:23mm;object-fit:cover}
+
+/* header: parasha tab (odd pages) */
+.hd-tab{position:absolute;top:0;right:0;width:36mm;height:25mm;background:linear-gradient(180deg,#fff,var(--sky));border-left:.4mm solid var(--sky2);border-bottom:.9mm solid var(--gold);display:flex;align-items:center;justify-content:flex-start;padding-right:9mm}
+.hd-tab::before{content:"";position:absolute;right:0;top:0;bottom:-6mm;width:6mm;background:linear-gradient(180deg,var(--navy),var(--blue) 70%,var(--sky2))}
+.hd-tab b{font:900 21px/1.02 "Noto Sans Hebrew";color:var(--navy)}
+
+/* text area */
+.body{position:absolute;right:24mm;left:22mm;bottom:18mm;overflow:hidden}
+.even .body{top:38mm}
+.odd .body{top:29mm}
+.body p{margin:0 0 2.1mm;font-size:16px;line-height:1.99;text-align:justify;text-indent:6mm}
+.body p.cont{text-indent:0}
+.body p.split{text-align-last:justify}
+.body p.short{text-align:right;color:var(--navy);font-weight:500}
+.body h2{margin:6.5mm 0 3.2mm;font:800 20px/1.55 "Noto Sans Hebrew";color:var(--navy);display:flex;align-items:center;gap:2.4mm}
+.body h2 span{padding:0 .5mm 0 3mm;background:linear-gradient(270deg,rgba(255,255,255,0) 0%,var(--gold2) 20%,var(--gold) 100%) 0 100%/100% 52% no-repeat}
+.body h2::after{content:"";width:3.2mm;height:5mm;flex:none;border-left:.6mm solid var(--red);border-right:.6mm solid var(--blue);margin-top:2mm}
+.body h2:first-child{margin-top:0}
+.body .close{margin:5mm 9mm 0 4mm;padding:2.5mm 4.5mm 2.5mm 2mm;border-right:1.2mm solid var(--gold);font-size:15.2px;line-height:1.95;text-align:justify;text-indent:0;background:linear-gradient(270deg,#fdf1d6,var(--cream) 85%);color:#2a1d05}
+
+/* footer */
+.ft{position:absolute;bottom:0;left:0;right:0;height:13mm;background:linear-gradient(0deg,var(--navy),var(--blue) 45%,var(--sky2) 80%,#fff)}
+.ft::before{content:"";position:absolute;left:0;right:0;top:5mm;height:.6mm;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);opacity:.8}
+.ft .no{position:absolute;bottom:3.5mm;width:13mm;height:8.5mm;background:#fff;border:.45mm solid var(--navy);box-shadow:inset 0 0 0 .6mm #fff,inset 0 0 0 .9mm var(--gold);font:800 15px/7.8mm "Noto Sans Hebrew";text-align:center;font-style:italic;color:var(--navy)}
+.even .ft .no{left:16mm}
+.odd .ft .no{right:16mm}
+.ft .cr{position:absolute;bottom:3.4mm;font:500 9.5px/1 "Noto Sans Hebrew";color:#fff;letter-spacing:.02em}
+.even .ft .cr{right:24mm}
+.odd .ft .cr{left:24mm}
+
+/* cover */
+.cover{background:radial-gradient(120% 70% at 50% 32%,#fff 0,var(--sky) 55%,var(--sky2) 100%)}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7mm;background:linear-gradient(90deg,var(--navy) 0 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%)}
+.cover .panes{position:absolute;top:30mm;left:0;right:0;display:flex;justify-content:center;gap:9mm}
+.cover .panes div{width:36mm;height:100mm;padding:1.6mm;background:#fff;box-shadow:0 0 0 .35mm var(--gold),0 2mm 5mm rgba(27,58,122,.28)}
+.cover .panes img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .panes .mid{width:38mm}
+.cover .kick{position:absolute;top:142mm;left:0;right:0;text-align:center;font:500 13px/1.7 "Noto Sans Hebrew";color:var(--blue);letter-spacing:.12em}
+.cover .t1{position:absolute;bottom:64mm;left:0;right:0;text-align:center}
+.cover .t1 b{position:relative;z-index:1;font:300 64px/1 "Noto Sans Hebrew";color:var(--navy)}
+.cover .t1::after{content:"";position:absolute;left:24mm;right:24mm;bottom:3mm;height:5.5mm;background:linear-gradient(90deg,transparent,var(--gold2) 20%,var(--gold) 50%,var(--gold2) 80%,transparent)}
+.cover .t2{position:absolute;bottom:34mm;left:0;right:0;text-align:center;font:900 37px/1.12 "Noto Sans Hebrew";color:var(--red)}
+.cover .src{position:absolute;bottom:15mm;left:0;right:0;text-align:center;font:500 10.5px/1.6 "Noto Sans Hebrew";color:var(--navy)}
+
+#src{display:none}
+</style>
+</head>
+<body>
+<div id="book">
+  <section class="page cover">
+    <div class="panes">
+      <div><img src="img/cover_l.jpg" alt=""></div>
+      <div class="mid"><img src="img/cover_c.jpg" alt=""></div>
+      <div><img src="img/cover_r.jpg" alt=""></div>
+    </div>
+    <div class="kick">__KICK__</div>
+    <div class="t1"><b>__TITLE__</b></div>
+    <div class="t2">__HEADLINE__</div>
+    <div class="src">__SRC__</div>
+  </section>
+</div>
+
+<template id="tpl-even">
+  <section class="page even">
+    <div class="edge"></div>
+    <div class="hd-photo">
+      <div class="band"></div>
+      <div class="ttl"><b>__TITLE__</b><em>__SUB__</em></div>
+      <div class="pics"><img class="n" src="img/head_r.jpg" alt=""><img class="c" src="img/head_c.jpg" alt=""><img class="n" src="img/head_l.jpg" alt=""></div>
+    </div>
+    <div class="body"></div>
+    <div class="ft"><span class="cr">__CR_EVEN__</span><span class="no"></span></div>
+  </section>
+</template>
+<template id="tpl-odd">
+  <section class="page odd">
+    <div class="edge"></div>
+    <div class="hd-tab"><b>__TAB__</b></div>
+    <div class="body"></div>
+    <div class="ft"><span class="cr">__CR_ODD__</span><span class="no"></span></div>
+  </section>
+</template>
+
+<script id="src" type="application/json">__BLOCKS__</script>
+<script>
+const BLOCKS = JSON.parse(document.getElementById('src').textContent);
+const book = document.getElementById('book');
+let pageNo = 1, body;
+
+function newPage() {
+  pageNo++;
+  const tpl = document.getElementById(pageNo % 2 ? 'tpl-odd' : 'tpl-even');
+  const pg = tpl.content.firstElementChild.cloneNode(true);
+  pg.querySelector('.no').textContent = pageNo;
+  const edge = pg.querySelector('.edge');
+  for (let y = 18; y < 280; y += 14) { const i = document.createElement('i'); i.style.top = y + 'mm'; edge.appendChild(i); }
+  book.appendChild(pg);
+  body = pg.querySelector('.body');
+}
+const over = () => body.scrollHeight > body.clientHeight + 1;
+const lineH = 16 * 1.99;
+
+function make(b) {
+  if (b.t === 'h') { const h = document.createElement('h2'); h.innerHTML = '<span>' + b.v + '</span>'; return h; }
+  const p = document.createElement('p');
+  if (b.t === 'q') p.className = 'close';
+  else if (b.v.length < 60) p.className = 'short';
+  p.textContent = b.v;
+  return p;
+}
+
+function place(b, cont) {
+  const el = make(b);
+  if (cont) el.classList.add('cont');
+  body.appendChild(el);
+  if (!over()) return;
+  if (b.t === 'h' || b.t === 'q' || el.classList.contains('short')) { el.remove(); newPage(); body.appendChild(el); return; }
+  const words = b.v.split(' ');
+  let lo = 0, hi = words.length;
+  while (lo < hi) {               // largest prefix that fits
+    const mid = Math.ceil((lo + hi) / 2);
+    el.textContent = words.slice(0, mid).join(' ');
+    if (over()) hi = mid - 1; else lo = mid;
+  }
+  if (words.length - lo < 16) {                                    // no 1-line widow: hand over a whole line
+    el.textContent = words.slice(0, lo).join(' ');
+    const h0 = el.offsetHeight;
+    while (lo > 0) { el.textContent = words.slice(0, lo - 1).join(' '); if (el.offsetHeight < h0) { lo--; break; } lo--; }
+  }
+  if (lo < 16) { el.remove(); newPage(); place(b, cont); return; }  // no 1-line orphan here
+  el.textContent = words.slice(0, lo).join(' ');
+  el.classList.add('split');
+  newPage();
+  place({ t: 'p', v: words.slice(lo).join(' ') }, true);
+}
+
+document.fonts.ready.then(() => {
+  newPage();
+  BLOCKS.forEach((b, i) => {
+    if (b.t === 'h') {   // keep heading with at least 3 lines of the next paragraph
+      const last = body.lastElementChild; const free = body.clientHeight - (last ? last.offsetTop + last.offsetHeight : 0);
+      if (body.children.length && free < 60 + lineH * 3) newPage();
+    }
+    place(b, false);
+  });
+  document.body.setAttribute('data-ready', '1');
+});
+</script>
+</body>
+</html>
