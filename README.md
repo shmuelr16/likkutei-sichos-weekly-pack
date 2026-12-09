@@ -2,6 +2,11 @@
 
 <p align="center"><img src="docs/logo.png" alt="הלוגו של הסקיל" width="220"></p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Works%20with-Claude%20Code%20%7C%20Claude.ai-lightgrey" alt="Works with">
+  <a href="https://github.com/shmuelr16/likkutei-sichos-weekly-pack/releases/latest"><img src="https://img.shields.io/github/v/release/shmuelr16/likkutei-sichos-weekly-pack?label=Release&color=blue" alt="Release"></a>
+</p>
+
 # 📚 חבילת לימוד שבועית – שיחות הרבי
 
 סקיל (Skill) ל-Claude שמקבל שיחה של הרבי על פרשת השבוע (או מועד) ומכין ממנה חבילת לימוד. מתאים ל:
